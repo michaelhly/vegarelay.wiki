@@ -3,7 +3,7 @@ VegaRelay is a 0x-relayer that hosts order books for volatility markets on Augur
 
 ## Augur Basics
 ### Reporters
-Reporters stakeholders in Augur ecosystem who are responsible for determining the outcome of each prediction market.
+Reporters are stakeholders in the Augur ecosystem who are responsible for determining the outcome of each prediction market.
 ### Complete Sets
 In an Augur market, a Complete Set is a collection of shares in every outcome. For instance, in a scalar market you can always escrow 1 Ether to receive 1 Complete Set (1 “Long” share token and 1 “Short” share token), or you can return 1 Complete Set to retrieve 1 Ether from the market.  
 
