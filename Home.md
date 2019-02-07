@@ -1,5 +1,5 @@
 # VegaRelay
-VegaRelay is a 0x-relayer that hosts order books for volatility markets on Augur.  Each market on VegaRelay represents a derivatives contract with pre-defined terms that specifies the underlying asset, the strike price, and the expiration and optionality of the contract. Users can purchase shares of a derivatives contract to speculate on/hedge against the price of the underlying at the contract’s expiration.
+VegaRelay is a 0x-relayer that hosts order books for volatility markets on Augur.  Each market on VegaRelay represents a derivatives contract with pre-defined terms that specify the underlying asset, the strike price, and the expiration and optionality of the contract. Users can purchase shares of a derivatives contract to speculate on/hedge against the price of the underlying at the contract’s expiration.
 
 ## Augur Basics
 ### Reporters
@@ -10,13 +10,16 @@ In an Augur market, a Complete Set is a collection of shares in every outcome. F
 Outcome shares have this property because a Complete Set of shares represents a neutral portfolio in a market—regardless of the ultimate outcome, the set of share tokens will ultimately sum to the 1 Ether. <sup>[1]<sup>
   
  ### Scalar Markets
- Scalar markets on Augur have allows for two types of shares— “Long” and “Short”. Each share in a market comes into existence as a part of a Complete Set. The payout of one “Long” share and one “Short” share always sums to 1 Ether. Shares in a scalar market represent directional bets between a minimum price and a maximum price. We denote `Ticks` as a unit to denominate the smallest unit of precision between the minimum price and maximum price. So rather than fixating on two specific outcomes (as in a YES/NO market), traders in a scalar market bet on the closest Tick the market resolves to. 
+Scalar markets on Augur allows for two types of shares— “Long” and “Short”. Each share in a market comes into existence as a part of a Complete Set. The payout of one “Long” share and one “Short” share always sums to 1 Ether. Shares in a scalar market represent directional bets between a minimum price and a maximum price. We denote `Ticks` as a unit to denominate the smallest unit of precision between the minimum price and maximum price. So rather than fixating on two specific outcomes (as in a YES/NO market), traders in a scalar market bet on the closest Tick the market resolves to. 
 
-Let’s create a hypothetical scalar market where participants place bets on the price of Ether 30 days from now. Let’s say the price of Ether is $100 today, and we set set the parameters for our scalar market to have a minimum price of $50, a maximum price of $150 and 100 ticks between the minimum and maximum price. In this market the “Long” shares are worth more if the price of Ether resolved closer to $150 after 30 days and “Short” shares are worth more if the price of Ether resolved closer to $50 after 30 days. Specifically, the payout of each “Long” share and “Short” share are described by the following function: 
->Image Here
+Let’s create a hypothetical scalar market where participants place bets on the price of Ether 30 days from now. Let’s say the price of Ether is $100 today, and we set the parameters for our scalar market to have a minimum price of $50, a maximum price of $150 and 100 ticks between the minimum and maximum price. In this market the “Long” shares are worth more if the price of Ether resolved closer to $150 after 30 days and “Short” shares are worth more if the price of Ether resolved closer to $50 after 30 days. Specifically, the payout of each “Long” share and “Short” share are described by the following function: 
+
+![ScalarMarketPayoffFunction](https://github.com/michaelhly/vegarelay/blob/master/public/wiki/ScalarPayoffFunction.png)
 
 Below is a graph showing the payout of “Long” and “Short” share token for the previously described market, 
->Image Here
+
+![ScalarMarketPayoffDiagram](https://github.com/michaelhly/vegarelay/blob/master/public/wiki/ScalarMarketPayoff.png)
+
 
 In the default case, a derivatives contract (represented as a scalar market) on VegaRelay would have a minimum price of 0.00 Ether, the maximum price of 1.00 Ether, and 100 Ticks between the minimum and the maximum price. Thus, you can bet on a range of [0.00, 1.00] with a precision of 0.01 between each outcome. 
 
@@ -37,7 +40,7 @@ We also use default market parameters where the minimum price is 0.00 ETH, maxim
 
 To allow the “Long” and “Short” share tokens of our contract market to have similar characteristics of call-spread options, we give reporters, who will report on the final outcome of this market, the following instructions: 
 ```
-Let E be price of last trade on Coinbase Pro for pair ETH/USD in year 2019 (UTC).
+Let E be the price of last trade on Coinbase Pro for pair ETH/USD in year 2019 (UTC).
 Calculate V = (E - $500) / 500.
 If V > 1, resolve market as 1.
 If V < 0, resolve market as 0.
@@ -54,7 +57,7 @@ If ETH price exceeds $1000, the payoff to be received by the holder of “Long�
 ### Short Position
 Users would buy “Short” shares to write an ***obligation*** to sell 1 Ether at $500 upon exercise of corresponding “Long” shares.
 If the price of ETH at the market expiration ends up below $500, they end up with 1 ETH.
-If the price of ETH at the market expiration ends up above $500, they have to fulfill the obligation, sell 1 ETH to holder of “Long” share, and end up with $500.
+If the price of ETH at the market expiration ends up above $500, they have to fulfill the obligation, sell 1 ETH to the holder of “Long” share, and end up with $500.
 In other words, they get 1 ETH or $500, whichever is smaller. <sup>[2]<sup>
 
 ### Payoff Diagram
@@ -76,7 +79,7 @@ We also use default market parameters where the minimum price is 0.00 ETH, maxim
 To allow the “Long” and “Short” shares of our contract market to have similar characteristics of put options, we give reporters the following instructions: 
 
 ```
-Let E be price of last trade on Coinbase Pro for pair ETH/USD in year 2019 (UTC).
+Let E be the price of last trade on Coinbase Pro for pair ETH/USD in year 2019 (UTC).
 Calculate V = ($500 - E) / 500.
 If V < 0, resolve market as 0.
 Otherwise resolve market as V, rounded to the nearest market tick.
@@ -89,7 +92,7 @@ In this market, users would buy “Long” shares to secure the ***right*** to s
 ### Short Position
 Users would buy “Short” shares to write an ***obligation*** to buy 1 Ether at $500 upon exercise of corresponding “Long” shares. 
 If the price of ETH at the market expiration ends up above $500, they end up with 1 ETH.
-If the price of ETH at the market expiration ends up below $500, they have to fulfill the obligation, buy 1 ETH from holder of “Long” share, and end up with 1 Ether.
+If the price of ETH at the market expiration ends up below $500, they have to fulfill the obligation, buy 1 ETH from the holder of “Long” share, and end up with 1 Ether.
 In other words, they get  $500 or 1 ETH, whichever is smaller.
 
 ### Payoff Diagram
@@ -114,7 +117,7 @@ To allow the “Long” and “Short” shares of our contract market to have si
  <sup>[2]<sup>
   
 ```
-Let E be price of last trade on Coinbase Pro for pair ETH/USD in year 2018 (UTC).
+Let E be the price of last trade on Coinbase Pro for pair ETH/USD in year 2018 (UTC).
 Calculate V = (E - $500) / E.
 If V < 0, resolve market as 0.
 Otherwise resolve market as V, rounded to the nearest market tick.
@@ -127,7 +130,7 @@ In this market, users would buy “Long” shares to secure the ***right*** to b
 ### Short Position
 Users would buy “Short” shares to write an obligation to sell 1 Ether at $500 upon exercise of corresponding “Long” shares. 
 If the price of ETH at the market expiration ends up below $500, they end up with 1 ETH.
-If the price of ETH at the market expiration ends up above $500, they have to fulfill the obligation, sell 1 ETH to holder of “Long” share, and end up with $500.
+If the price of ETH at the market expiration ends up above $500, they have to fulfill the obligation, sell 1 ETH to the holder of “Long” share, and end up with $500.
 In other words, they get 1 ETH or $500, whichever is smaller. <sup>[2]<sup>
   
  ### Payoff Diagram
@@ -136,8 +139,8 @@ Below is a graph showing the payoff of the “Long” and “Short” share toke
 >Image Here
   
 ## Limitations
-* Currently prediction market participants must use Ether as the denomination currency to buy and sell shares. Thus in the markets described above, it is assumed that an option writer (purchaser of short shares) immediately converts his/her “Short” shares to USD (or any stablecoin equivalent) after an exchange.  If not, the option writer is still exposed to the volatility risk of the underlying asset. In V2 of Augur, Dai will be used in place of Ether as the denomination currency. Thus, the option writer will not need convert his/her short shares to a stable asset. 
-* On Augur, parity of Complete Sets cannot be broken. As a result, the maximum pay off potential of a call option is always bounded by 1 Ether. This also means that the maximum payoff amount an option writer can lose is also 1 Ether. 
+* Currently prediction market participants must use Ether as the denomination currency to buy and sell shares. Thus in the markets described above, it is assumed that an option writer (purchaser of short shares) immediately converts his/her “Short” shares to USD (or any stablecoin equivalent) after an exchange.  If not, the option writer is still exposed to the volatility risk of the underlying asset. In V2 of Augur, Dai will be used in place of Ether as the denomination currency. Thus, the option writer will not need to convert his/her short shares to a stable asset. 
+* On Augur, parity of Complete Sets cannot be broken. As a result, the maximum payoff potential of a call option is always bounded by 1 Ether. This also means that the maximum payoff amount an option writer can lose is also 1 Ether. 
 
 ## Pricing Considerations
 TODO
