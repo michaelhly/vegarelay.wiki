@@ -7,12 +7,12 @@ Reporters are stakeholders in the Augur ecosystem who are responsible for determ
 ### Complete Sets
 In an Augur market, a Complete Set is a collection of shares in every outcome. For instance, in a scalar market you can always escrow 1 Ether to receive 1 Complete Set (1 “Long” share token and 1 “Short” share token), or you can return 1 Complete Set to retrieve 1 Ether from the market.  
 
-Outcome shares have this property because a Complete Set of shares represents a neutral portfolio in a market—regardless of the ultimate outcome, the set of share tokens will ultimately sum to the 1 Ether. <sup>[1]<sup>
+Outcome shares have this property because a Complete Set of shares represents a neutral portfolio in a market—regardless of the ultimate outcome, the set of share tokens will ultimately sum to 1 Ether. <sup>[1]<sup>
   
  ### Scalar Markets
 Scalar markets on Augur allows for two types of shares— “Long” and “Short”. Each share in a market comes into existence as a part of a Complete Set. The payout of one “Long” share and one “Short” share always sums to 1 Ether. Shares in a scalar market represent directional bets between a minimum price and a maximum price. We denote `Ticks` as a unit to denominate the smallest unit of precision between the minimum price and maximum price. So rather than fixating on two specific outcomes (as in a YES/NO market), traders in a scalar market bet on the closest Tick the market resolves to. 
 
-Let’s create a hypothetical scalar market where participants place bets on the price of Ether 30 days from now. Let’s say the price of Ether is $100 today, and we set the parameters for our scalar market to have a minimum price of $50, a maximum price of $150 and 100 ticks between the minimum and maximum price. In this market the “Long” shares are worth more if the price of Ether resolved closer to $150 after 30 days and “Short” shares are worth more if the price of Ether resolved closer to $50 after 30 days. Specifically, the payout of each “Long” share and “Short” share are described by the following function: 
+Let’s create a hypothetical scalar market where participants place bets on the price of Ether 30 days from now. Let’s say the price of Ether is $100 today, and we set the parameters for our scalar market to have a minimum price of $50, a maximum price of $150 and 100 ticks between the minimum and maximum price. In this market, the “Long” shares are worth more if the price of Ether resolved closer to $150 after 30 days and “Short” shares are worth more if the price of Ether resolved closer to $50 after 30 days. Specifically, the payout of each “Long” share and “Short” share are described by the following function: 
 
 ![ScalarMarketPayoffFunction](https://github.com/michaelhly/vegarelay/blob/master/public/wiki/ScalarPayoffFunction.png)
 
@@ -23,10 +23,10 @@ Below is a graph showing the payout of “Long” and “Short” share token fo
 ![ScalarMarketPayoffDiagram](https://github.com/michaelhly/vegarelay/blob/master/public/wiki/ScalarMarketPayoff.png)
 
 
-In the default case, a derivatives contract (represented as a scalar market) on VegaRelay would have a minimum price of 0.00 Ether, the maximum price of 1.00 Ether, and 100 Ticks between the minimum and the maximum price. Thus, you can bet on a range of [0.00, 1.00] with a precision of 0.01 between each outcome. 
+In the default case, a derivatives contract (represented as a scalar market) on VegaRelay would have a minimum price of 0.00 Ether, the maximum price of 1.00 Ether, and 100 ticks between the minimum and the maximum price. Thus, you can bet on a range of [0.00, 1.00] with a precision of 0.01 between each outcome. 
 
 ### Adding Optionality
-When a prediction market expires, the outcomes of the market are finalized and reported through Augur’s decentralized oracle system. We can add optionality to our contract markets by giving reporters special instructions on how the market’s final Tick should be determined. We will describe the details and the effects of these reporting instructions on the final payout of “Long” and “Short” share tokens by introducing three different flavors of contract markets that can be created on Augur. 
+When a prediction market expires, the outcomes of the market are finalized and reported through Augur’s decentralized oracle system. We can add optionality to our contract markets by giving reporters special instructions on how the market’s final Tick should be determined. We will describe the details of these instructions, and the effects of these reporting instructions on the final payout of “Long” and “Short” share tokens by introducing three different flavors of contract markets that can be created on Augur. 
 
 ## Call-Spread Market
 Here we describe a Call-Spread Market with the following contract terms: 
