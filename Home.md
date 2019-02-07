@@ -16,7 +16,7 @@ Let’s create a hypothetical scalar market where participants place bets on the
 
 ![ScalarMarketPayoffFunction](https://github.com/michaelhly/vegarelay/blob/master/public/wiki/ScalarPayoffFunction.png)
 
-<sup> Image Source: [Veil's Guide Augur Economics](https://medium.com/veil-blog/a-guide-to-augur-market-economics-16c66d956b6c) <sup>
+<sup> Image Source: [Veil's Guide to Augur Economics](https://medium.com/veil-blog/a-guide-to-augur-market-economics-16c66d956b6c) <sup>
 
 Below is a graph showing the payout of “Long” and “Short” share token for the previously described market, 
 
@@ -150,7 +150,7 @@ Below is a graph showing the payoff of the “Long” and “Short” share toke
 TODO
 
 ## References
-1. [Veil's Guide Augur Economics](https://medium.com/veil-blog/a-guide-to-augur-market-economics-16c66d956b6c)
+1. [Veil's Guide to Augur Economics](https://medium.com/veil-blog/a-guide-to-augur-market-economics-16c66d956b6c)
 2. [Augur CFD (contract for difference) markets](https://augur-cfd.com/#/market/ethusdcall)
 
 
