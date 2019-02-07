@@ -63,6 +63,7 @@ Below is a graph showing the payoff of the “Long” and “Short” share toke
 
 ## Put Market
 Here we describe a Put Market with the following contract terms: 
+
 |  Contract Property | Terms |
 | ------------- | ------------- |
 | Optionality | PUT |
