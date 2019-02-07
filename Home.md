@@ -16,6 +16,8 @@ Let’s create a hypothetical scalar market where participants place bets on the
 
 ![ScalarMarketPayoffFunction](https://github.com/michaelhly/vegarelay/blob/master/public/wiki/ScalarPayoffFunction.png)
 
+<sup> Image Source: [Veil's Guide Augur Economics](https://medium.com/veil-blog/a-guide-to-augur-market-economics-16c66d956b6c) <sup>
+
 Below is a graph showing the payout of “Long” and “Short” share token for the previously described market, 
 
 ![ScalarMarketPayoffDiagram](https://github.com/michaelhly/vegarelay/blob/master/public/wiki/ScalarMarketPayoff.png)
@@ -62,7 +64,9 @@ In other words, they get 1 ETH or $500, whichever is smaller. <sup>[2]<sup>
 
 ### Payoff Diagram
 Below is a graph showing the payoff of the “Long” and “Short” share tokens in our call-spread market, 
->Image Here
+
+![CallSpreadPayoffs](https://github.com/michaelhly/vegarelay/blob/master/public/wiki/CallSpreadMarket.png)
+
 
 ## Put Market
 Here we describe a Put Market with the following contract terms: 
@@ -98,7 +102,7 @@ In other words, they get  $500 or 1 ETH, whichever is smaller.
 ### Payoff Diagram
 Below is a graph showing the payoff of the “Long” and “Short” share tokens our put market, 
 
->Image Here
+![PutMarketPayoffs](https://github.com/michaelhly/vegarelay/blob/master/public/wiki/PutMarketPayoff.png)
 
 ## Curved-Call Market
 Here we describe a Call Market with the following contract terms: 
@@ -136,7 +140,7 @@ In other words, they get 1 ETH or $500, whichever is smaller. <sup>[2]<sup>
  ### Payoff Diagram
 Below is a graph showing the payoff of the “Long” and “Short” share tokens our curved-call market, 
 
->Image Here
+![CurvedCallPayoffs](https://github.com/michaelhly/vegarelay/blob/master/public/wiki/CallMarketPayoff.png)
   
 ## Limitations
 * Currently prediction market participants must use Ether as the denomination currency to buy and sell shares. Thus in the markets described above, it is assumed that an option writer (purchaser of short shares) immediately converts his/her “Short” shares to USD (or any stablecoin equivalent) after an exchange.  If not, the option writer is still exposed to the volatility risk of the underlying asset. In V2 of Augur, Dai will be used in place of Ether as the denomination currency. Thus, the option writer will not need to convert his/her short shares to a stable asset. 
