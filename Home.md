@@ -1,5 +1,5 @@
 # VegaRelay
-VegaRelay is a 0x-relayer that hosts order books for volatility markets on Augur.  Each market on VegaRelay represents a derivatives contract with pre-defined terms that specify the underlying asset, the strike price, and the expiration and optionality of the contract. Users can purchase shares of a derivatives contract to speculate on/hedge against the price of the underlying at the contract’s expiration.
+VegaRelay is a 0x-relayer that hosts order books for volatility markets on Augur.  Each market on VegaRelay represents a derivatives contract with pre-defined terms that specify the underlying asset, the strike price, and the expiration and optionality of the contract. Users can purchase shares of a derivatives contract to speculate on/hedge against the price of the underlying at the contract’s expiration. Try out our [demo](https://serene-brushlands-11501.herokuapp.com/) on Rinkeby!
 
 ## Augur Basics
 ### Reporters
