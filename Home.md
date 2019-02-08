@@ -18,7 +18,7 @@ Let’s create a hypothetical scalar market where participants place bets on the
 
 <sup> Image Source: [Veil's Guide to Augur Economics](https://medium.com/veil-blog/a-guide-to-augur-market-economics-16c66d956b6c) <sup>
 
-Below is a graph showing the payout of “Long” and “Short” share token for the previously described market, 
+Below is a graph showing the payout of “Long” and “Short” share tokens for the previously described market, 
 
 ![ScalarMarketPayoffDiagram](https://github.com/michaelhly/vegarelay/blob/master/public/wiki/ScalarMarketPayoff.png)
 
