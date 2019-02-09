@@ -1,11 +1,15 @@
 # VegaRelay
 VegaRelay is a 0x-relayer that hosts order books for volatility markets on Augur.  Each market on VegaRelay represents a derivatives contract with pre-defined terms that specify the underlying asset, the strike price, and the expiration and optionality of the contract. Users can purchase shares of a derivatives contract to speculate on/hedge against the price of the underlying at the contract’s expiration. Try out our [demo](https://serene-brushlands-11501.herokuapp.com/) on Rinkeby!
 
+## Purpose
+
+We were inspired by the team at [Veil](https://veil.co/), who created the first 0x-Augur relayer. 0x allows cryptographically signed orders to be broadcasted off of the blockchain. By exposing Augur markets to 0x, we can provide users with a frictionless trading experience on Augur, where no on-chain transactions are needed for trading. 
+
 ## Augur Basics
 ### Reporters
 Reporters are stakeholders in the Augur ecosystem who are responsible for determining the outcome of each prediction market.
 ### Complete Sets
-In an Augur market, a Complete Set is a collection of shares in every outcome. For instance, in a scalar market you can always escrow 1 Ether to receive 1 Complete Set (1 “Long” share token and 1 “Short” share token), or you can return 1 Complete Set to retrieve 1 Ether from the market.  
+In an Augur market, a Complete Set is a collection of shares in every outcome. For instance, in a scalar market, you can always escrow 1 Ether to receive 1 Complete Set (1 “Long” share token and 1 “Short” share token), or you can return 1 Complete Set to retrieve 1 Ether from the market.  
 
 Outcome shares have this property because a Complete Set of shares represents a neutral portfolio in a market—regardless of the ultimate outcome, the set of share tokens will ultimately sum to 1 Ether. <sup>[1]<sup>
   
