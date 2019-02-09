@@ -3,7 +3,7 @@ VegaRelay is a 0x-relayer that hosts order books for volatility markets on Augur
 
 ## Purpose
 
-We were inspired by the team at [Veil](https://veil.co/), who created the first 0x-Augur relayer. 0x allows cryptographically signed orders to be broadcasted off of the blockchain. By exposing Augur markets to 0x, we can provide users with a frictionless trading experience on Augur, where no on-chain transactions are needed for trading. 
+We were inspired by the team at [Veil](https://veil.co/), who created the first 0x-Augur relayer. 0x allows cryptographically signed orders to be broadcasted off the blockchain. By exposing Augur markets to 0x, we can provide users with a frictionless trading experience on our volatility markets. No on-chain transactions are needed for trading. 
 
 ## Augur Basics
 ### Reporters
