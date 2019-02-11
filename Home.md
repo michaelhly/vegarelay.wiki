@@ -34,7 +34,7 @@ Below is a graph showing the payout of “Long” and “Short” share tokens f
 In the default case, a derivatives contract (represented as a scalar market) on VegaRelay would have a minimum price of 0.00 Ether, the maximum price of 1.00 Ether, and 100 ticks between the minimum and the maximum price. Thus, you can bet on a range of [0.00, 1.00] with a precision of 0.01 between each outcome. 
 
 ### Adding Optionality
-When a prediction market expires, the outcomes of the market are finalized and reported through Augur’s decentralized oracle system. We can add optionality to our contract markets by giving reporters special instructions on how the market’s final Tick should be determined. We will describe the details of these instructions, and the effects of these reporting instructions on the final payout of “Long” and “Short” share tokens by introducing three different flavors of contract markets that can be created on Augur. 
+When a prediction market expires, the outcomes of the market are finalized and reported through Augur’s decentralized oracle system. We can add optionality to our contract markets by giving reporters special instructions on how the market’s final Tick should be determined. Two show how special reporting instructions affect the final payout of “Long” and “Short” share tokens, we will introduce three different flavors of contract markets that can be created on Augur. 
 
 ## Call-Spread Market
 Here we describe a Call-Spread Market with the following contract terms: 
