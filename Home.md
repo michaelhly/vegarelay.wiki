@@ -22,13 +22,13 @@ Scalar markets on Augur allows for two types of shares— “Long” and “Shor
 
 Let’s create a hypothetical scalar market where participants place bets on the price of Ether 30 days from now. Let’s say the price of Ether is $100 today, and we set the parameters for our scalar market to have a minimum price of $50, a maximum price of $150 and 100 ticks between the minimum and maximum price. In this market, the “Long” shares are worth more if the price of Ether resolves closer to $150 after 30 days and “Short” shares are worth more if the price of Ether resolves closer to $50 after 30 days. Specifically, the payout of each “Long” share and “Short” share are described by the following function: 
 
-![ScalarMarketPayoffFunction](https://github.com/michaelhly/vegarelay/blob/master/public/wiki/ScalarPayoffFunction.png)
+![ScalarMarketPayoffFunction](https://github.com/michaelhly/vegarelay/blob/master/wiki/ScalarPayoffFunction.png)
 
 <sup> Image Source: [Veil's Guide to Augur Economics](https://medium.com/veil-blog/a-guide-to-augur-market-economics-16c66d956b6c) <sup>
 
 Below is a graph showing the payout of “Long” and “Short” share tokens for the previously described market, 
 
-![ScalarMarketPayoffDiagram](https://github.com/michaelhly/vegarelay/blob/master/public/wiki/ScalarMarketPayoff.png)
+![ScalarMarketPayoffDiagram](https://github.com/michaelhly/vegarelay/blob/master/wiki/ScalarMarketPayoff.png)
 
 
 In the default case, a derivatives contract (represented as a scalar market) on VegaRelay would have a minimum price of 0.00 Ether, the maximum price of 1.00 Ether, and 100 ticks between the minimum and the maximum price. Thus, you can bet on a range of [0.00, 1.00] with a precision of 0.01 between each outcome. 
@@ -73,7 +73,7 @@ In other words, they get 1 ETH or $500, whichever is smaller. <sup>[2]<sup>
 ### Payoff Diagram
 Below is a graph showing the payoff of the “Long” and “Short” share tokens in our call-spread market, 
 
-![CallSpreadPayoffs](https://github.com/michaelhly/vegarelay/blob/master/public/wiki/CallSpreadMarket.png)
+![CallSpreadPayoffs](https://github.com/michaelhly/vegarelay/blob/master/wiki/CallSpreadMarket.png)
 
 
 ## Put Market
@@ -110,7 +110,7 @@ In other words, they get  $500 or 1 ETH, whichever is smaller.
 ### Payoff Diagram
 Below is a graph showing the payoff of the “Long” and “Short” share tokens our put market, 
 
-![PutMarketPayoffs](https://github.com/michaelhly/vegarelay/blob/master/public/wiki/PutMarketPayoff.png)
+![PutMarketPayoffs](https://github.com/michaelhly/vegarelay/blob/master/wiki/PutMarketPayoff.png)
 
 ## Curved-Call Market
 Here we describe a Call Market with the following contract terms: 
@@ -148,7 +148,7 @@ In other words, they get 1 ETH or $500, whichever is smaller. <sup>[2]<sup>
  ### Payoff Diagram
 Below is a graph showing the payoff of the “Long” and “Short” share tokens our curved-call market, 
 
-![CurvedCallPayoffs](https://github.com/michaelhly/vegarelay/blob/master/public/wiki/CallMarketPayoff.png)
+![CurvedCallPayoffs](https://github.com/michaelhly/vegarelay/blob/master/wiki/CallMarketPayoff.png)
   
 ## Limitations
 * Currently prediction market participants must use Ether as the denomination currency to buy and sell shares. Thus in the markets described above, it is assumed that an option writer (purchaser of short shares) immediately converts his/her “Short” shares to USD (or any stablecoin equivalent) after an exchange.  If not, the option writer is still exposed to the volatility risk of the underlying asset. In V2 of Augur, Dai will be used in place of Ether as the denomination currency. Thus, the option writer will not need to convert his/her short shares to a stable asset. 
